@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+include(ECMAddTests)
+
+ecm_add_tests(
+    rulestest.cpp
+    valuetypestest.cpp
+    LINK_LIBRARIES krossmathcore Qt6::Test
+)
