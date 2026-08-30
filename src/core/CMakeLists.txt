@@ -6,6 +6,8 @@ add_library(krossmathcore STATIC
     cell.h
     difficulty.h
     equation.h
+    layouts.h
+    layouts.cpp
     puzzle.h
     puzzle.cpp
 )

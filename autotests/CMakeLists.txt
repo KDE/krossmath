@@ -6,5 +6,6 @@ include(ECMAddTests)
 ecm_add_tests(
     rulestest.cpp
     valuetypestest.cpp
+    layoutstest.cpp
     LINK_LIBRARIES krossmathcore Qt6::Test
 )
