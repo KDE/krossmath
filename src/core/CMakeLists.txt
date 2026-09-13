@@ -10,6 +10,8 @@ add_library(krossmathcore STATIC
     layouts.cpp
     puzzle.h
     puzzle.cpp
+    solver.h
+    solver.cpp
 )
 target_include_directories(krossmathcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(krossmathcore
