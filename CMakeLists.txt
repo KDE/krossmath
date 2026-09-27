@@ -18,6 +18,7 @@ include(KDEClangFormat)
 include(KDEGitCommitHooks)
 include(ECMDeprecationSettings)
 include(ECMSetupVersion)
+include(ECMQtDeclareLoggingCategory)
 include(FeatureSummary)
 
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Test)
@@ -36,6 +37,12 @@ add_subdirectory(src/core)
 if(BUILD_TESTING)
     add_subdirectory(autotests)
 endif()
+
+ecm_qt_install_logging_categories(
+    EXPORT KROSSMATH
+    FILE krossmath.categories
+    DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
+)
 
 kde_configure_git_pre_commit_hook(CHECKS CLANG_FORMAT)
 

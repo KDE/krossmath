@@ -12,6 +12,15 @@ add_library(krossmathcore STATIC
     puzzle.cpp
     solver.h
     solver.cpp
+    generator.h
+    generator.cpp
+)
+ecm_qt_declare_logging_category(krossmathcore
+    HEADER krossmath_debug.h
+    IDENTIFIER KROSSMATH_LOG
+    CATEGORY_NAME org.kde.krossmath
+    DESCRIPTION "KrossMath"
+    EXPORT KROSSMATH
 )
 target_include_directories(krossmathcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(krossmathcore

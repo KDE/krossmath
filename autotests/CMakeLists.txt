@@ -8,5 +8,6 @@ ecm_add_tests(
     valuetypestest.cpp
     layoutstest.cpp
     solvertest.cpp
+    generatortest.cpp
     LINK_LIBRARIES krossmathcore Qt6::Test
 )
