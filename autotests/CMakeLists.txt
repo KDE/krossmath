@@ -9,5 +9,7 @@ ecm_add_tests(
     layoutstest.cpp
     solvertest.cpp
     generatortest.cpp
+    scoringtest.cpp
+    positiontest.cpp
     LINK_LIBRARIES krossmathcore Qt6::Test
 )

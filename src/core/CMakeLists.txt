@@ -14,6 +14,9 @@ add_library(krossmathcore STATIC
     solver.cpp
     generator.h
     generator.cpp
+    scoring.h
+    gameposition.h
+    gameposition.cpp
 )
 ecm_qt_declare_logging_category(krossmathcore
     HEADER krossmath_debug.h
