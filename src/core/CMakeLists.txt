@@ -17,6 +17,10 @@ add_library(krossmathcore STATIC
     scoring.h
     gameposition.h
     gameposition.cpp
+    puzzleprovider.h
+    puzzleprovider.cpp
+    generatorprovider.h
+    generatorprovider.cpp
 )
 ecm_qt_declare_logging_category(krossmathcore
     HEADER krossmath_debug.h
@@ -28,4 +32,5 @@ ecm_qt_declare_logging_category(krossmathcore
 target_include_directories(krossmathcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(krossmathcore
     PUBLIC Qt6::Core
+    PRIVATE Qt6::Concurrent
 )

@@ -11,5 +11,6 @@ ecm_add_tests(
     generatortest.cpp
     scoringtest.cpp
     positiontest.cpp
+    providertest.cpp
     LINK_LIBRARIES krossmathcore Qt6::Test
 )
