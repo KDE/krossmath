@@ -5,7 +5,12 @@
 
 #pragma once
 
+#include "cannedpuzzleprovider.h"
+#include "gamesession.h"
+#include "krossmathsettings.h"
 #include "puzzle.h"
+#include "sessionstate.h"
+#include <utility>
 
 namespace KrossMathTest
 {
@@ -85,4 +90,34 @@ inline KrossMath::Puzzle grid()
     return p;
 }
 
+/// A save of @p puzzle with nothing played.
+inline KrossMath::SessionState saveOf(const KrossMath::Puzzle &puzzle)
+{
+    KrossMath::SessionState state;
+    state.puzzle = puzzle;
+    return state;
+}
+
+/// A session over a canned puzzle. It starts Idle.
+struct SessionFixture {
+    CannedPuzzleProvider provider;
+    KrossMathSettings settings;
+    KrossMath::GameSession session;
+
+    explicit SessionFixture(KrossMath::Puzzle puzzle, bool errorCheck = true)
+        : provider(std::move(puzzle))
+        , session(&provider, &settings)
+    {
+        settings.setErrorCheck(errorCheck);
+    }
+};
+
+/// A SessionFixture whose game is already running; the canned provider answers at once.
+struct RunningSession : SessionFixture {
+    explicit RunningSession(KrossMath::Puzzle puzzle = decoyRow(), bool errorCheck = true)
+        : SessionFixture(std::move(puzzle), errorCheck)
+    {
+        session.newGame(KrossMath::Difficulty::Easy);
+    }
+};
 }

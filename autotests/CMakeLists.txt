@@ -12,5 +12,7 @@ ecm_add_tests(
     scoringtest.cpp
     positiontest.cpp
     providertest.cpp
-    LINK_LIBRARIES krossmathcore Qt6::Test
+    gamesessiontest.cpp
+    sessionstoretest.cpp
+    LINK_LIBRARIES krossmathcore Qt6::Test KDEGames6
 )

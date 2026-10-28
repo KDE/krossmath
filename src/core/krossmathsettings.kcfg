@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
+    SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name="krossmathrc"/>
+    <signal name="errorCheckChanged"/>
+    <group name="Gameplay">
+        <!-- The texts are in the settings page in mainwindow.cpp. -->
+        <entry name="ErrorCheck" type="Bool">
+            <default>true</default>
+            <emit signal="errorCheckChanged"/>
+        </entry>
+    </group>
+</kcfg>

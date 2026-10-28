@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
+# SPDX-License-Identifier: GPL-2.0-or-later
+File=krossmathsettings.kcfg
+ClassName=KrossMathSettings
+Inherits=KCoreConfigSkeleton
+Mutators=true

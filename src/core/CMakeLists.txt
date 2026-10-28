@@ -21,6 +21,11 @@ add_library(krossmathcore STATIC
     puzzleprovider.cpp
     generatorprovider.h
     generatorprovider.cpp
+    sessionstate.h
+    sessionstore.h
+    sessionstore.cpp
+    gamesession.h
+    gamesession.cpp
 )
 ecm_qt_declare_logging_category(krossmathcore
     HEADER krossmath_debug.h
@@ -29,8 +34,10 @@ ecm_qt_declare_logging_category(krossmathcore
     DESCRIPTION "KrossMath"
     EXPORT KROSSMATH
 )
+kconfig_add_kcfg_files(krossmathcore GENERATE_MOC krossmathsettings.kcfgc)
+install(FILES krossmathsettings.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 target_include_directories(krossmathcore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(krossmathcore
-    PUBLIC Qt6::Core
-    PRIVATE Qt6::Concurrent
+    PUBLIC Qt6::Core KF6::ConfigCore
+    PRIVATE Qt6::Concurrent KDEGames6
 )

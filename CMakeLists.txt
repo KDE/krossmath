@@ -22,10 +22,13 @@ include(ECMQtDeclareLoggingCategory)
 include(FeatureSummary)
 
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Concurrent Test)
+find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Config)
+find_package(KDEGames6 6.0.0 REQUIRED)
 
 ecm_set_disabled_deprecation_versions(
     QT 6.10.0
     KF 6.27.0
+    KDEGAMES 6.0
 )
 
 ecm_setup_version(PROJECT
