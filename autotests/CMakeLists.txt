@@ -16,3 +16,10 @@ ecm_add_tests(
     sessionstoretest.cpp
     LINK_LIBRARIES krossmathcore Qt6::Test KDEGames6
 )
+
+# The tests check English strings.
+ecm_add_tests(
+    modelstest.cpp
+    ENVIRONMENT QT_QPA_PLATFORM=offscreen LANGUAGE=en_US
+    LINK_LIBRARIES krossmathboard Qt6::Test
+)

@@ -41,3 +41,6 @@ target_link_libraries(krossmathcore
     PUBLIC Qt6::Core KF6::ConfigCore
     PRIVATE Qt6::Concurrent KDEGames6
 )
+
+# For the board module's QML_FOREIGN declarations.
+qt6_extract_metatypes(krossmathcore)

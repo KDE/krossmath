@@ -21,8 +21,8 @@ include(ECMSetupVersion)
 include(ECMQtDeclareLoggingCategory)
 include(FeatureSummary)
 
-find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Concurrent Test)
-find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Config)
+find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Concurrent Gui Qml Quick Test)
+find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS Config I18n)
 find_package(KDEGames6 6.0.0 REQUIRED)
 
 ecm_set_disabled_deprecation_versions(
@@ -37,6 +37,7 @@ ecm_setup_version(PROJECT
 )
 
 add_subdirectory(src/core)
+add_subdirectory(src/board)
 if(BUILD_TESTING)
     add_subdirectory(autotests)
 endif()
