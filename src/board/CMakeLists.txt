@@ -10,6 +10,14 @@ qt_add_qml_module(krossmathboard
     RESOURCE_PREFIX "/qt/qml"
     OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/org/kde/krossmath/board
     OUTPUT_TARGETS boardHelperTargets
+    QML_FILES
+        BoardScreen.qml
+        BoardView.qml
+        CellDelegate.qml
+        FittedLabel.qml
+        TilePool.qml
+        TileDelegate.qml
+        TileFace.qml
     SOURCES
         coretypes.h
         sessionmodel.h
@@ -19,6 +27,9 @@ qt_add_qml_module(krossmathboard
         poolmodel.h
         poolmodel.cpp
         spokentext.h
+        boardtheme.h
+        boardcontroller.h
+        boardcontroller.cpp
 )
 
 # Qt gives its helper targets the AUTOMOC include paths of the module and the plugin,

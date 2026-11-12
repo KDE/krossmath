@@ -19,7 +19,16 @@ ecm_add_tests(
 
 # The tests check English strings.
 ecm_add_tests(
+    boardthemetest.cpp
+    boardcontrollertest.cpp
     modelstest.cpp
     ENVIRONMENT QT_QPA_PLATFORM=offscreen LANGUAGE=en_US
     LINK_LIBRARIES krossmathboard Qt6::Test
+)
+
+# KF6::I18nQml gives the test's own engines the i18n context.
+ecm_add_test(qmlloadtest.cpp
+    COMPILE_DEFINITIONS TRANSLATION_DOMAIN="krossmath"
+    ENVIRONMENT QT_QPA_PLATFORM=offscreen LANGUAGE=en_US
+    LINK_LIBRARIES krossmathboard krossmathboardplugin Qt6::Test KF6::I18nQml
 )
