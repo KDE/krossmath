@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+[Desktop Entry]
+Type=Application
+Exec=krossmath
+Icon=krossmath
+Name=KrossMath
+GenericName=Arithmetic Puzzle
+Comment=Fill a crossword of arithmetic equations
+Keywords=math;maths;mathematics;arithmetic;equation;puzzle;crossword;numbers;
+Categories=Qt;KDE;Game;LogicGame;
+Terminal=false
+StartupNotify=true
+X-DocPath=krossmath/index.html

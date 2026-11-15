@@ -32,3 +32,11 @@ ecm_add_test(qmlloadtest.cpp
     ENVIRONMENT QT_QPA_PLATFORM=offscreen LANGUAGE=en_US
     LINK_LIBRARIES krossmathboard krossmathboardplugin Qt6::Test KF6::I18nQml
 )
+
+ecm_add_tests(
+    mainwindowtest.cpp
+    difficultymappingtest.cpp
+    gametexttest.cpp
+    ENVIRONMENT QT_QPA_PLATFORM=offscreen LANGUAGE=en_US
+    LINK_LIBRARIES krossmathdesktop Qt6::Test KF6::I18n
+)

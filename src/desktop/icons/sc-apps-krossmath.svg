@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
+    SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+ <defs>
+  <linearGradient id="frame" x1="0" y1="4" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#95a5a6"/>
+   <stop offset="1" stop-color="#7f8c8d"/>
+  </linearGradient>
+  <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#fcfcfc"/>
+   <stop offset="1" stop-color="#eff0f1"/>
+  </linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#3daee9"/>
+   <stop offset="1" stop-color="#2980b9"/>
+  </linearGradient>
+  <linearGradient id="r0" x1="17" y1="0" x2="19" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b0" x1="0" y1="17" x2="0" y2="19" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r1" x1="29" y1="0" x2="31" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b1" x1="0" y1="17" x2="0" y2="19" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r2" x1="41" y1="0" x2="43" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b2" x1="0" y1="17" x2="0" y2="19" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r3" x1="17" y1="0" x2="19" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b3" x1="0" y1="29" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r4" x1="29" y1="0" x2="31" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b4" x1="0" y1="29" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r5" x1="41" y1="0" x2="43" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b5" x1="0" y1="29" x2="0" y2="31" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r6" x1="17" y1="0" x2="19" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b6" x1="0" y1="41" x2="0" y2="42" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r7" x1="29" y1="0" x2="31" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b7" x1="0" y1="41" x2="0" y2="42" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="r8" x1="41" y1="0" x2="43" y2="0" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="b8" x1="0" y1="41" x2="0" y2="42" gradientUnits="userSpaceOnUse">
+   <stop offset="0" stop-color="#000000" stop-opacity="0.15"/>
+   <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+  </linearGradient>
+ </defs>
+ <rect x="4" y="4" width="40" height="40" rx="2" fill="url(#frame)"/>
+ <path fill="#000000" opacity="0.1" d="M4.27 43A2 2 0 0 0 6 44H42a2 2 0 0 0 1.73-1z"/>
+ <g>
+  <path fill="url(#r0)" d="M17 7L19 9V19H19L17 17z"/>
+  <path fill="url(#b0)" d="M17 17L19 19H9L7 17z"/>
+  <path fill="url(#r1)" d="M29 7L31 9V19H31L29 17z"/>
+  <path fill="url(#b1)" d="M29 17L31 19H21L19 17z"/>
+  <path fill="url(#r2)" d="M41 7L43 9V19H43L41 17z"/>
+  <path fill="url(#b2)" d="M41 17L43 19H33L31 17z"/>
+  <path fill="url(#r3)" d="M17 19L19 21V31H19L17 29z"/>
+  <path fill="url(#b3)" d="M17 29L19 31H9L7 29z"/>
+  <path fill="url(#r4)" d="M29 19L31 21V31H31L29 29z"/>
+  <path fill="url(#b4)" d="M29 29L31 31H21L19 29z"/>
+  <path fill="url(#r5)" d="M41 19L43 21V31H43L41 29z"/>
+  <path fill="url(#b5)" d="M41 29L43 31H33L31 29z"/>
+  <path fill="url(#r6)" d="M17 31L19 33V42H18L17 41z"/>
+  <path fill="url(#b6)" d="M17 41L18 42H8L7 41z"/>
+  <path fill="url(#r7)" d="M29 31L31 33V42H30L29 41z"/>
+  <path fill="url(#b7)" d="M29 41L30 42H20L19 41z"/>
+  <path fill="url(#r8)" d="M41 31L43 33V42H42L41 41z"/>
+  <path fill="url(#b8)" d="M41 41L42 42H32L31 41z"/>
+ </g>
+ <g fill="url(#tile)">
+  <rect x="19" y="7" width="10" height="10" rx="1"/>
+  <rect x="31" y="7" width="10" height="10" rx="1"/>
+  <rect x="7" y="19" width="10" height="10" rx="1"/>
+  <rect x="19" y="19" width="10" height="10" rx="1"/>
+  <rect x="31" y="19" width="10" height="10" rx="1"/>
+  <rect x="7" y="31" width="10" height="10" rx="1"/>
+  <rect x="19" y="31" width="10" height="10" rx="1"/>
+ </g>
+ <g fill="url(#blue)">
+  <rect x="7" y="7" width="10" height="10" rx="1"/>
+  <rect x="31" y="31" width="10" height="10" rx="1"/>
+ </g>
+ <path fill="#232629" d="M22 20h4v8h-4zM20 22h8v4h-8z"/>
+</svg>
