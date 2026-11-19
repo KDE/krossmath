@@ -23,7 +23,7 @@ include(ECMQtDeclareLoggingCategory)
 include(FeatureSummary)
 
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Concurrent Gui Qml Quick QuickWidgets Test Widgets)
-find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS ColorScheme Config ConfigWidgets CoreAddons Crash DBusAddons I18n IconThemes WidgetsAddons WindowSystem XmlGui)
+find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS ColorScheme Config ConfigWidgets CoreAddons Crash DBusAddons DocTools I18n IconThemes WidgetsAddons WindowSystem XmlGui)
 find_package(KDEGames6 6.0.0 REQUIRED)
 
 ecm_set_disabled_deprecation_versions(
@@ -40,11 +40,13 @@ ecm_setup_version(PROJECT
 add_subdirectory(src/core)
 add_subdirectory(src/board)
 add_subdirectory(src/desktop)
+add_subdirectory(doc)
 if(BUILD_TESTING)
     add_subdirectory(autotests)
 endif()
 
 ki18n_install(po)
+kdoctools_install(po)
 
 ecm_qt_install_logging_categories(
     EXPORT KROSSMATH

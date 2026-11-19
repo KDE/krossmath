@@ -1,0 +1,378 @@
+<?xml version="1.0" ?>
+<!--
+    SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
+    SPDX-License-Identifier: GFDL-1.2-or-later
+-->
+<!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+  <!ENTITY krossmath "<application>KrossMath</application>">
+  <!ENTITY kappname "&krossmath;">
+  <!ENTITY % addindex "IGNORE">
+  <!ENTITY % English "INCLUDE">
+]>
+
+<book id="krossmath" lang="&language;">
+
+<bookinfo>
+<title>The &krossmath; Handbook</title>
+
+<authorgroup>
+<author>
+<personname><firstname>Nemanja</firstname><surname>Hiršl</surname></personname>
+<email>nemhirsl@gmail.com</email>
+</author>
+<!-- TRANS:ROLES_OF_TRANSLATORS -->
+</authorgroup>
+
+<copyright>
+<year>2026</year>
+<holder>Nemanja Hiršl</holder>
+</copyright>
+
+<legalnotice>&FDLNotice;</legalnotice>
+
+<date>2026-11-15</date>
+<releaseinfo>0.1.0</releaseinfo>
+
+<abstract>
+<para>&krossmath; is a puzzle game built from interlocking arithmetic
+equations. Place the tiles from the pool into the blank cells of the board
+so that every equation holds. Each puzzle has exactly one solution.</para>
+</abstract>
+
+<keywordset>
+<keyword>KDE</keyword>
+<keyword>kdegames</keyword>
+<keyword>KrossMath</keyword>
+<keyword>game</keyword>
+<keyword>puzzle</keyword>
+<keyword>math</keyword>
+<keyword>arithmetic</keyword>
+<keyword>crossword</keyword>
+</keywordset>
+
+</bookinfo>
+
+<chapter id="introduction">
+<title>Introduction</title>
+
+<para>&krossmath; is a single-player puzzle game. The board is a grid of
+arithmetic equations that cross each other, like the words in a crossword.
+Some cells already hold a number or an operator. The others are
+blank.</para>
+
+<para>Below the board is a pool of tiles. Place every tile in a blank cell
+so that all the equations on the board hold at once.</para>
+
+<para>Each puzzle has exactly one solution. There are four difficulty
+levels.</para>
+
+</chapter>
+
+<chapter id="using-krossmath">
+<title>Playing &krossmath;</title>
+
+<sect1 id="the-board-and-the-tile-pool">
+<title>The Board and the Tile Pool</title>
+
+<para>The equations share cells, so one number can be part of two
+equations. Blank cells wait for a tile. The given numbers, the operators
+and the equals signs are fixed and cannot be changed.</para>
+
+<para>The tile pool sits below the board. It holds one tile for every blank
+cell. A placed tile stays in the pool, faded, until it is taken off the
+board. The tiles are numbers. At the
+<guilabel>Very Hard</guilabel> level, some of them are operators.</para>
+
+<para>To place a tile, drag it from the pool onto an empty cell. You can
+also click a tile in the pool to select it, and then click an empty cell.
+Click a selected tile again to deselect it. When no tile is selected,
+clicking a filled cell returns its tile to the pool.</para>
+
+<para>The board and the pool can also be played from the keyboard:</para>
+
+<variablelist>
+
+<varlistentry>
+<term>&Tab;</term>
+<listitem><para>Moves the focus from the board to the pool, and
+<keycombo action="simul">&Shift;&Tab;</keycombo> moves it back. If no tile
+is selected yet, the first free tile in the pool is selected. The pool
+cannot get the focus while none of its tiles is free, or while the game is
+not running. From the pool, or from the board when the pool cannot get the
+focus, &Tab; moves the focus on to the rest of the window, such as the
+difficulty selector in the status bar, and
+<keycombo action="simul">&Shift;&Tab;</keycombo> from the board moves it
+there backwards. Coming back, &Tab; lands on the board and
+<keycombo action="simul">&Shift;&Tab;</keycombo> on the pool, or on the board
+when the pool cannot get the focus. While the focus is elsewhere in the
+window, the selected tile is drawn faintly.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>Arrow keys</term>
+<listitem><para>On the board, move to the next blank cell that way, in the same
+row or column when there is one. In the pool,
+&Left; and &Right; select another free tile.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>Digits</term>
+<listitem><para>Type a number into the focused cell. As soon as the digits
+name a number tile in the pool, and cannot be the start of a longer number
+there, that tile is placed. A filled cell, or a cell that needs an
+operator, refuses it and the digits are dropped.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>&Enter; or &Space;</term>
+<listitem><para>Places the selected tile in the focused cell, if that cell
+is empty. If digits are typed, it places the number they name instead.
+This is needed only while the digits could still be the start of a longer
+number, such as <userinput>1</userinput> while both 1 and 12 are in the
+pool.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>&Backspace; or &Del;</term>
+<listitem><para>Removes the last digit typed. With nothing typed, empties
+the focused cell.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>&Esc;</term>
+<listitem><para>Drops the digits typed so far and deselects the tile
+selected in the pool. If the focus was in the pool, it goes back to the
+board.</para></listitem>
+</varlistentry>
+
+</variablelist>
+
+<para>Typing can only place number tiles. To place an operator tile,
+select it in the pool with the arrow keys and press &Enter;, or click or
+drag it.</para>
+
+</sect1>
+
+<sect1 id="difficulty-levels">
+<title>Difficulty Levels</title>
+
+<para>&krossmath; has four difficulty levels. Choose one from the
+<guimenuitem>Difficulty</guimenuitem> submenu of the
+<guimenu>Settings</guimenu> menu, or from the selector on the status
+bar:</para>
+
+<variablelist>
+
+<varlistentry>
+<term><guilabel>Easy</guilabel></term>
+<listitem><para>Two crossing equations using only addition and
+subtraction, with numbers no larger than 10.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term><guilabel>Medium</guilabel></term>
+<listitem><para>Four equations using addition, subtraction and
+multiplication, with numbers up to 20.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term><guilabel>Hard</guilabel></term>
+<listitem><para>Six equations using all four operations, with numbers up
+to 50.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term><guilabel>Very Hard</guilabel></term>
+<listitem><para>Six equations using all four operations, with numbers up
+to 99. Some equations are also missing their operator, so two or three
+operator tiles join the numbers in the pool.</para></listitem>
+</varlistentry>
+
+</variablelist>
+
+<para>Changing the difficulty ends the game in progress. &krossmath; asks
+you to confirm first.</para>
+
+</sect1>
+
+<sect1 id="hints-and-mistakes">
+<title>Hints and Mistakes</title>
+
+<para><menuchoice><guimenu>Move</guimenu>
+<guimenuitem>Hint</guimenuitem></menuchoice> (see
+<xref linkend="move-menu"/>) reveals the correct tile for the focused
+blank cell. The tile is taken from the pool and placed. A wrong tile
+already in that cell goes back to the pool. If the focused cell is given or
+already right, the first cell that is not right gets the hint instead. If
+every matching tile is in a wrong cell, one of them goes back to the pool
+first.</para>
+
+<para>Each hint adds 15 seconds to the final score.</para>
+
+<para>While wrong tiles are highlighted (see below), each wrong tile placed
+on the board adds 5 seconds. The penalties are added up and shown on the
+status bar, for example as <guilabel>+15 seconds</guilabel>.</para>
+
+<para>By default, a wrong tile is marked as soon as it is placed. To turn
+this off, open <menuchoice><guimenu>Settings</guimenu>
+<guimenuitem>Configure &krossmath;…</guimenuitem></menuchoice>, go to the
+<guilabel>Gameplay</guilabel> page and uncheck <guilabel>Highlight wrong
+tiles</guilabel>. The change applies to the game in progress. Turning it on
+then marks the wrong tiles already placed without a penalty, but if any tile
+is on the board, the game no longer enters the high score table. A full board
+with a wrong tile is always reported in a message above the board.</para>
+
+</sect1>
+
+<sect1 id="saved-games-and-high-scores">
+<title>Saved Games and High Scores</title>
+
+<para>&krossmath; saves the game in progress and resumes it the next time
+it starts.</para>
+
+<para>When you solve a puzzle, its time is recorded in the high score table
+for that difficulty level. The time includes any penalty. A puzzle replayed
+with <guimenuitem>Restart Game</guimenuitem>, or checked as described in
+<xref linkend="hints-and-mistakes"/>, is never recorded.</para>
+
+</sect1>
+
+</chapter>
+
+<chapter id="menu-reference">
+<title>Menu Reference</title>
+
+<sect1 id="game-menu">
+<title>The Game Menu</title>
+
+<variablelist>
+
+<varlistentry>
+<term>
+<menuchoice>
+<shortcut><keycombo action="simul">&Ctrl;<keycap>N</keycap></keycombo></shortcut>
+<guimenu>Game</guimenu>
+<guimenuitem>New</guimenuitem>
+</menuchoice>
+</term>
+<listitem><para>Starts a new game at the current difficulty
+level.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>
+<menuchoice>
+<shortcut><keycap>F5</keycap></shortcut>
+<guimenu>Game</guimenu>
+<guimenuitem>Restart Game</guimenuitem>
+</menuchoice>
+</term>
+<listitem><para>Replays the current puzzle from the start. Every tile goes
+back to the pool, and the clock, hints and mistakes are reset. A replayed
+puzzle never goes into the high score table.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>
+<menuchoice>
+<shortcut><keycap>P</keycap></shortcut>
+<guimenu>Game</guimenu>
+<guimenuitem>Pause</guimenuitem>
+</menuchoice>
+</term>
+<listitem><para>Pauses or resumes the game. While paused, the board and the
+tile pool are hidden and the clock stops.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>
+<menuchoice>
+<shortcut><keycombo action="simul">&Ctrl;<keycap>H</keycap></keycombo></shortcut>
+<guimenu>Game</guimenu>
+<guimenuitem>Show High Scores</guimenuitem>
+</menuchoice>
+</term>
+<listitem><para>Opens the high score table for the current difficulty
+level.</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term>
+<menuchoice>
+<shortcut><keycombo action="simul">&Ctrl;<keycap>Q</keycap></keycombo></shortcut>
+<guimenu>Game</guimenu>
+<guimenuitem>Quit</guimenuitem>
+</menuchoice>
+</term>
+<listitem><para>Quits &krossmath;.</para></listitem>
+</varlistentry>
+
+</variablelist>
+
+</sect1>
+
+<sect1 id="move-menu">
+<title>The Move Menu</title>
+
+<variablelist>
+<varlistentry>
+<term>
+<menuchoice>
+<shortcut><keycap>H</keycap></shortcut>
+<guimenu>Move</guimenu>
+<guimenuitem>Hint</guimenuitem>
+</menuchoice>
+</term>
+<listitem><para>Reveals the correct tile for the focused blank cell, or
+for the first cell that is not right, and replaces a wrong tile there. It
+costs 15 seconds. See <xref linkend="hints-and-mistakes"/>.</para></listitem>
+</varlistentry>
+</variablelist>
+
+</sect1>
+
+<sect1 id="main-toolbar">
+<title>The Main Toolbar</title>
+
+<para>The main toolbar repeats <guiicon>New</guiicon>,
+<guiicon>Restart Game</guiicon> and <guiicon>Pause</guiicon> from the
+<guimenu>Game</guimenu> menu and <guiicon>Hint</guiicon> from the
+<guimenu>Move</guimenu> menu.</para>
+
+</sect1>
+
+<sect1 id="settings-and-help-menu">
+<title>The Settings and Help Menus</title>
+
+<para>&krossmath; has the usual <guimenu>Settings</guimenu> and
+<guimenu>Help</guimenu> menus described in the
+<ulink url="help:/fundamentals/menus.html">KDE Fundamentals</ulink>.
+It adds a <guimenuitem>Difficulty</guimenuitem> submenu (see
+<xref linkend="difficulty-levels"/>) and a
+<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure &krossmath;…</guimenuitem></menuchoice>
+item. That item opens the settings dialog described in
+<xref linkend="hints-and-mistakes"/>.</para>
+
+</sect1>
+
+</chapter>
+
+<chapter id="credits">
+<title>Credits and License</title>
+
+<para>&krossmath;</para>
+
+<para>Program copyright &copy; 2026 Nemanja Hiršl
+<email>nemhirsl@gmail.com</email></para>
+
+<para>Documentation Copyright &copy; 2026 Nemanja Hiršl
+<email>nemhirsl@gmail.com</email></para>
+
+<!-- TRANS:CREDIT_FOR_TRANSLATORS -->
+
+&underGPL;
+&underFDL;
+
+</chapter>
+
+</book>
