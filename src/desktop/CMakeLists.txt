@@ -25,4 +25,5 @@ target_link_libraries(krossmath PRIVATE krossmathdesktop KF6::ConfigWidgets KF6:
 
 install(TARGETS krossmath ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(PROGRAMS org.kde.krossmath.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES org.kde.krossmath.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 ecm_install_icons(ICONS icons/sc-apps-krossmath.svg DESTINATION ${KDE_INSTALL_ICONDIR})

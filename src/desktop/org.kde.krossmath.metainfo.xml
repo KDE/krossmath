@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
+    SPDX-License-Identifier: CC0-1.0
+-->
+<component type="desktop-application">
+  <id>org.kde.krossmath</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>KrossMath</name>
+  <summary>Fill a crossword of arithmetic equations</summary>
+  <description>
+    <p>
+      KrossMath is a puzzle game built from interlocking arithmetic equations.
+      Place the tiles from the pool into the blank cells so that every equation on the
+      board holds. Each puzzle has exactly one solution. There are four
+      difficulty levels.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.kde.krossmath.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://cdn.kde.org/screenshots/krossmath/krossmath.png</image>
+      <caption>A partially solved board with the tile pool below it</caption>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://apps.kde.org/krossmath</url>
+  <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?format=guided&amp;product=krossmath</url>
+  <url type="help">https://docs.kde.org/?application=krossmath</url>
+  <url type="donation">https://www.kde.org/community/donations/?app=krossmath&amp;source=appdata</url>
+  <url type="vcs-browser">https://invent.kde.org/games/krossmath</url>
+  <url type="contribute">https://community.kde.org/Get_Involved</url>
+  <project_group>KDE</project_group>
+  <developer id="org.kde">
+    <name translate="no">KDE</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>krossmath</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" type="development" date="2026-11-15">
+      <description>
+        <p>First development release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

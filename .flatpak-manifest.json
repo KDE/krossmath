@@ -1,0 +1,65 @@
+{
+    "id": "org.kde.krossmath",
+    "branch": "master",
+    "runtime": "org.kde.Platform",
+    "runtime-version": "6.11",
+    "sdk": "org.kde.Sdk",
+    "command": "krossmath",
+    "rename-icon": "krossmath",
+    "tags": [
+        "nightly"
+    ],
+    "desktop-file-name-suffix": " (Nightly)",
+    "finish-args": [
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--device=dri"
+    ],
+    "modules": [
+        {
+            "config-opts": [
+                "-DBUILD_TESTING=OFF"
+            ],
+            "name": "libkdegames",
+            "buildsystem": "cmake-ninja",
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://invent.kde.org/games/libkdegames.git"
+                }
+            ],
+            "modules": [
+                {
+                    "config-opts": [
+                        "-DENABLE_TESTING=OFF"
+                    ],
+                    "name": "openal",
+                    "buildsystem": "cmake-ninja",
+                    "sources": [
+                        {
+                            "type": "git",
+                            "url": "https://github.com/kcat/openal-soft.git",
+                            "tag": "1.25.2",
+                            "x-checker-data": {
+                                "type": "git",
+                                "tag-pattern": "^([\\d.]+)$"
+                            },
+                            "commit": "b2c48f7718ef3fcf67921a8b6534c4914e328970"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "krossmath",
+            "buildsystem": "cmake-ninja",
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": "."
+                }
+            ]
+        }
+    ]
+}
