@@ -14,7 +14,7 @@ class DifficultyMappingTest : public QObject
 private Q_SLOTS:
     void everyDifficultyRoundTrips()
     {
-        const QList<Difficulty> all{Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::Expert};
+        const QList<Difficulty> all{Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::VeryHard};
         for (Difficulty difficulty : all) {
             QCOMPARE(difficultyFor(standardLevelFor(difficulty)), difficulty);
         }
@@ -23,7 +23,7 @@ private Q_SLOTS:
     {
         QVERIFY(standardLevelFor(Difficulty::Easy) < standardLevelFor(Difficulty::Medium));
         QVERIFY(standardLevelFor(Difficulty::Medium) < standardLevelFor(Difficulty::Hard));
-        QVERIFY(standardLevelFor(Difficulty::Hard) < standardLevelFor(Difficulty::Expert));
+        QVERIFY(standardLevelFor(Difficulty::Hard) < standardLevelFor(Difficulty::VeryHard));
     }
     void unknownLevelsFallBackToEasy()
     {

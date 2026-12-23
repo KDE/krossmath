@@ -44,7 +44,7 @@ Layout layoutFor(Difficulty difficulty)
         wireEquation(layout, {10, 11, 12, 13, 14});
         break;
     case Difficulty::Hard:
-    case Difficulty::Expert:
+    case Difficulty::VeryHard:
         wireEquation(layout, {0, 1, 2, 3, 4});
         wireEquation(layout, {0, 5, 10, 15, 20});
         wireEquation(layout, {2, 7, 12, 17, 22});

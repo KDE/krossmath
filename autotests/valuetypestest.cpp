@@ -25,14 +25,33 @@ private Q_SLOTS:
         QCOMPARE(easy.blankNumbersMax, 3);
         QCOMPARE(easy.blankOpsMax, 0);
 
-        const auto expert = paramsFor(Difficulty::Expert);
-        QCOMPARE(expert.maxValue, 99);
-        QCOMPARE(expert.allowedOps, (QList<Op>{Op::Add, Op::Sub, Op::Mul, Op::Div}));
-        QCOMPARE(expert.opWeights, (QList<int>{2, 2, 3, 3}));
-        QCOMPARE(expert.blankNumbersMin, 7);
-        QCOMPARE(expert.blankNumbersMax, 8);
-        QCOMPARE(expert.blankOpsMin, 2);
-        QCOMPARE(expert.blankOpsMax, 3);
+        const auto veryHard = paramsFor(Difficulty::VeryHard);
+        QCOMPARE(veryHard.maxValue, 99);
+        QCOMPARE(veryHard.allowedOps, (QList<Op>{Op::Add, Op::Sub, Op::Mul, Op::Div}));
+        QCOMPARE(veryHard.opWeights, (QList<int>{2, 2, 3, 3}));
+        QCOMPARE(veryHard.blankNumbersMin, 7);
+        QCOMPARE(veryHard.blankNumbersMax, 8);
+        QCOMPARE(veryHard.blankOpsMin, 2);
+        QCOMPARE(veryHard.blankOpsMax, 3);
+    }
+    void everyOperatorHasAWeight()
+    {
+        for (const Difficulty difficulty : {Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::VeryHard}) {
+            const auto params = paramsFor(difficulty);
+            QCOMPARE(params.opWeights.size(), params.allowedOps.size());
+            for (const int weight : params.opWeights) {
+                QVERIFY(weight >= 1);
+            }
+        }
+    }
+    void blankCountsAreRanges()
+    {
+        // The generator draws the blank counts from these ranges.
+        for (const Difficulty difficulty : {Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::VeryHard}) {
+            const auto params = paramsFor(difficulty);
+            QVERIFY(0 <= params.blankNumbersMin && params.blankNumbersMin <= params.blankNumbersMax);
+            QVERIFY(0 <= params.blankOpsMin && params.blankOpsMin <= params.blankOpsMax);
+        }
     }
     void opCharCovers()
     {

@@ -155,7 +155,7 @@ std::optional<SessionState> SessionStore::load()
     state.errorCheck = group.readEntry("ErrorCheck", false);
     const auto cells = group.readEntry("Cells", QList<int>());
     const auto tiles = group.readEntry("Tiles", QList<int>());
-    if (difficulty < static_cast<int>(Difficulty::Easy) || difficulty > static_cast<int>(Difficulty::Expert)) {
+    if (difficulty < static_cast<int>(Difficulty::Easy) || difficulty > static_cast<int>(Difficulty::VeryHard)) {
         qCWarning(KROSSMATH_LOG) << "Refusing a saved game: the difficulty is not one this build knows";
     } else if (state.elapsedSeconds < 0 || state.hints < 0 || state.errors < 0 || cells.size() != tiles.size()) {
         qCWarning(KROSSMATH_LOG) << "Refusing a saved game: a required field is missing, mistyped or negative";

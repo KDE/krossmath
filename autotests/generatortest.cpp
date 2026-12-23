@@ -49,8 +49,8 @@ struct OpCensus {
         return QStringLiteral("medium");
     case Difficulty::Hard:
         return QStringLiteral("hard");
-    case Difficulty::Expert:
-        return QStringLiteral("expert");
+    case Difficulty::VeryHard:
+        return QStringLiteral("very hard");
     }
     return {};
 }
@@ -102,9 +102,9 @@ class GeneratorTest : public QObject
     Q_OBJECT
 private Q_SLOTS:
     // A generator emitting only x and / would fail the third check.
-    void everyHardAndExpertBoardCarriesEveryKind()
+    void everyHardAndVeryHardBoardCarriesEveryKind()
     {
-        for (const Difficulty difficulty : {Difficulty::Hard, Difficulty::Expert}) {
+        for (const Difficulty difficulty : {Difficulty::Hard, Difficulty::VeryHard}) {
             const OpCensus &seen = census(difficulty);
             const QString where = levelName(difficulty);
             QCOMPARE(seen.boards, kSeeds);
@@ -117,7 +117,7 @@ private Q_SLOTS:
     // Floors on both sides, so fixing one imbalance cannot cause its opposite.
     void everyOperatorKeepsItsFloor()
     {
-        for (const Difficulty difficulty : {Difficulty::Hard, Difficulty::Expert}) {
+        for (const Difficulty difficulty : {Difficulty::Hard, Difficulty::VeryHard}) {
             const OpCensus &seen = census(difficulty);
             const QString where = levelName(difficulty);
             struct Wanted {
@@ -139,13 +139,13 @@ private Q_SLOTS:
         }
     }
     // The level with the wider range must not have less of the harder arithmetic.
-    void expertIsNotQuieterThanHard()
+    void veryHardIsNotQuieterThanHard()
     {
         const OpCensus &hard = census(Difficulty::Hard);
-        const OpCensus &expert = census(Difficulty::Expert);
+        const OpCensus &veryHard = census(Difficulty::VeryHard);
         const double hardShare = hard.share(Op::Mul) + hard.share(Op::Div);
-        const double expertShare = expert.share(Op::Mul) + expert.share(Op::Div);
-        QVERIFY2(expertShare >= hardShare, qPrintable(QStringLiteral("hard %1%, expert %2%").arg(hardShare, 0, 'f', 1).arg(expertShare, 0, 'f', 1)));
+        const double veryHardShare = veryHard.share(Op::Mul) + veryHard.share(Op::Div);
+        QVERIFY2(veryHardShare >= hardShare, qPrintable(QStringLiteral("hard %1%, very hard %2%").arg(hardShare, 0, 'f', 1).arg(veryHardShare, 0, 'f', 1)));
     }
     // Catches a level gaining an operator it should not have yet.
     void easyAndMediumCarryOnlyWhatTheyAllow()
@@ -160,20 +160,20 @@ private Q_SLOTS:
         QCOMPARE(medium.boardsWithAdditive, kSeeds);
         QVERIFY2(medium.share(Op::Mul) >= 20.0, qPrintable(QStringLiteral("medium: x at %1%, floor 20.0%").arg(medium.share(Op::Mul), 0, 'f', 1)));
     }
-    // Equations the givens already solve must get fewer from Easy to Expert.
-    void directStartsFallStrictlyFromEasyToExpert()
+    // Equations the givens already solve must get fewer from Easy to Very Hard.
+    void directStartsFallStrictlyFromEasyToVeryHard()
     {
         const double easy = census(Difficulty::Easy).directStarts / kSeeds;
         const double medium = census(Difficulty::Medium).directStarts / kSeeds;
         const double hard = census(Difficulty::Hard).directStarts / kSeeds;
-        const double expert = census(Difficulty::Expert).directStarts / kSeeds;
+        const double veryHard = census(Difficulty::VeryHard).directStarts / kSeeds;
         QVERIFY2(easy > medium, qPrintable(QStringLiteral("easy %1 is not above medium %2").arg(easy).arg(medium)));
         QVERIFY2(medium > hard, qPrintable(QStringLiteral("medium %1 is not above hard %2").arg(medium).arg(hard)));
-        QVERIFY2(hard > expert, qPrintable(QStringLiteral("hard %1 is not above expert %2").arg(hard).arg(expert)));
+        QVERIFY2(hard > veryHard, qPrintable(QStringLiteral("hard %1 is not above very hard %2").arg(hard).arg(veryHard)));
     }
     void deterministicForSeed()
     {
-        for (const Difficulty difficulty : {Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::Expert}) {
+        for (const Difficulty difficulty : {Difficulty::Easy, Difficulty::Medium, Difficulty::Hard, Difficulty::VeryHard}) {
             const auto first = generate(difficulty, 42);
             const auto second = generate(difficulty, 42);
             QVERIFY(first.has_value());
@@ -190,14 +190,14 @@ private Q_SLOTS:
     }
     void cancellationReturnsEmpty()
     {
-        const auto puzzle = generate(Difficulty::Expert, 7, [] {
+        const auto puzzle = generate(Difficulty::VeryHard, 7, [] {
             return true;
         });
         QVERIFY(!puzzle.has_value());
     }
-    void expertBlanksOperators()
+    void veryHardBlanksOperators()
     {
-        const auto p = generate(Difficulty::Expert, 3);
+        const auto p = generate(Difficulty::VeryHard, 3);
         QVERIFY(p.has_value());
         const auto opTiles = std::count_if(p->pool.cbegin(), p->pool.cend(), [](const Tile &t) {
             return t.kind == Tile::Kind::Operator;
@@ -210,7 +210,7 @@ private Q_SLOTS:
         QTest::newRow("easy") << static_cast<int>(Difficulty::Easy);
         QTest::newRow("medium") << static_cast<int>(Difficulty::Medium);
         QTest::newRow("hard") << static_cast<int>(Difficulty::Hard);
-        QTest::newRow("expert") << static_cast<int>(Difficulty::Expert);
+        QTest::newRow("very hard") << static_cast<int>(Difficulty::VeryHard);
     }
     void allSeedsSolvableAndUnique()
     {

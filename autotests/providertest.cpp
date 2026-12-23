@@ -42,7 +42,7 @@ private Q_SLOTS:
         GeneratorProvider provider;
         QSignalSpy readySpy(&provider, &PuzzleProvider::puzzleReady);
         QSignalSpy failSpy(&provider, &PuzzleProvider::generationFailed);
-        provider.requestPuzzle(Difficulty::Expert);
+        provider.requestPuzzle(Difficulty::VeryHard);
         provider.cancel();
         QTest::qWait(500);
         QCOMPARE(readySpy.count() + failSpy.count(), 0);

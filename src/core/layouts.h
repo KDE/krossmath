@@ -13,7 +13,8 @@
 namespace KrossMath
 {
 
-/// A board without values. Equations are ordered so a result is never set before its operands.
+/// A board without values. An equation that meets its result already set must meet its operands set too:
+/// the generator then only picks the operator.
 struct Layout {
     int width = 0;
     int height = 0;

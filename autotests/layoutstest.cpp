@@ -58,7 +58,7 @@ private Q_SLOTS:
         QTest::newRow("easy") << static_cast<int>(Difficulty::Easy) << 2;
         QTest::newRow("medium") << static_cast<int>(Difficulty::Medium) << 4;
         QTest::newRow("hard") << static_cast<int>(Difficulty::Hard) << 6;
-        QTest::newRow("expert") << static_cast<int>(Difficulty::Expert) << 6;
+        QTest::newRow("very hard") << static_cast<int>(Difficulty::VeryHard) << 6;
     }
     void equationCountsPerDifficulty()
     {
@@ -78,7 +78,7 @@ private Q_SLOTS:
         QTest::newRow("easy") << static_cast<int>(Difficulty::Easy) << 2 << 2;
         QTest::newRow("medium") << static_cast<int>(Difficulty::Medium) << 2 << 4;
         QTest::newRow("hard") << static_cast<int>(Difficulty::Hard) << 1 << 6;
-        QTest::newRow("expert") << static_cast<int>(Difficulty::Expert) << 1 << 3;
+        QTest::newRow("very hard") << static_cast<int>(Difficulty::VeryHard) << 1 << 3;
     }
     void spareCellsPerDifficulty()
     {
@@ -90,6 +90,32 @@ private Q_SLOTS:
         const auto params = paramsFor(d);
         QCOMPARE(cellsOfKind<NumberCell>(layout) - params.blankNumbersMax, spareNumbers);
         QCOMPARE(cellsOfKind<OperatorCell>(layout) - params.blankOpsMax, spareOperators);
+    }
+    void aSetResultComesWithItsOperands_data()
+    {
+        QTest::addColumn<int>("difficulty");
+        QTest::addColumn<int>("sharedResults");
+        QTest::newRow("easy") << static_cast<int>(Difficulty::Easy) << 0;
+        QTest::newRow("medium") << static_cast<int>(Difficulty::Medium) << 0;
+        QTest::newRow("hard") << static_cast<int>(Difficulty::Hard) << 1;
+        QTest::newRow("very hard") << static_cast<int>(Difficulty::VeryHard) << 1;
+    }
+    // The generator only picks the operator for a result that is already set.
+    void aSetResultComesWithItsOperands()
+    {
+        QFETCH(int, difficulty);
+        QFETCH(int, sharedResults);
+        const Layout layout = layoutFor(Difficulty(difficulty));
+        std::set<int> setCells;
+        int shared = 0;
+        for (const Equation &eq : layout.equations) {
+            if (setCells.contains(eq.result())) {
+                ++shared;
+                QVERIFY(setCells.contains(eq.a()) && setCells.contains(eq.b()));
+            }
+            setCells.insert({eq.a(), eq.b(), eq.result()});
+        }
+        QCOMPARE(shared, sharedResults);
     }
 };
 

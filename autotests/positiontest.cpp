@@ -221,7 +221,7 @@ private Q_SLOTS:
     }
     void worksWithAGeneratedPuzzle()
     {
-        const auto p = generate(Difficulty::Expert, 11);
+        const auto p = generate(Difficulty::VeryHard, 11);
         QVERIFY(p.has_value());
         GamePosition position;
         position.setPuzzle(*p);

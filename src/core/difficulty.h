@@ -15,7 +15,7 @@ enum class Difficulty {
     Easy,
     Medium,
     Hard,
-    Expert,
+    VeryHard,
 };
 
 struct DifficultyParams {
@@ -60,7 +60,7 @@ struct DifficultyParams {
                 .blankNumbersMax = 8,
                 .blankOpsMin = 0,
                 .blankOpsMax = 0};
-    case Difficulty::Expert:
+    case Difficulty::VeryHard:
         return {.minValue = 1,
                 .maxValue = 99,
                 .allowedOps = {Op::Add, Op::Sub, Op::Mul, Op::Div},

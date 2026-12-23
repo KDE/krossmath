@@ -17,7 +17,7 @@ KGameDifficultyLevel::StandardLevel standardLevelFor(Difficulty difficulty)
         return KGameDifficultyLevel::Medium;
     case Difficulty::Hard:
         return KGameDifficultyLevel::Hard;
-    case Difficulty::Expert:
+    case Difficulty::VeryHard:
         return KGameDifficultyLevel::VeryHard;
     }
     return KGameDifficultyLevel::Easy;
@@ -31,7 +31,7 @@ Difficulty difficultyFor(KGameDifficultyLevel::StandardLevel level)
     case KGameDifficultyLevel::Hard:
         return Difficulty::Hard;
     case KGameDifficultyLevel::VeryHard:
-        return Difficulty::Expert;
+        return Difficulty::VeryHard;
     default:
         return Difficulty::Easy;
     }
