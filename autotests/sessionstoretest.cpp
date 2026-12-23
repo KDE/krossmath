@@ -4,11 +4,17 @@
 */
 
 #include "sessionstore.h"
+#include "generator.h"
 #include "testpuzzles.h"
 #include <KConfigGroup>
 #include <KSharedConfig>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QTest>
+#include <algorithm>
 #include <limits>
 
 using namespace KrossMath;
@@ -28,7 +34,7 @@ SessionState sampleState()
     p.grid.append(OperatorCell{.op = Op::Sub, .given = true});
     p.pool = {Tile::fromOp(Op::Mul), Tile::fromNumber(4)};
     SessionState s;
-    s.puzzle = p;
+    s.puzzle = std::move(p);
     s.placements = {{.cellIndex = 1, .tileIndex = 0}, {.cellIndex = 2, .tileIndex = 1}};
     s.elapsedSeconds = 91;
     s.hints = 1;
@@ -37,10 +43,44 @@ SessionState sampleState()
     return s;
 }
 
-/// The entry @p key set to @p value; a null value removes it.
-QVariantMap entry(const char *key, const QString &value)
+QJsonValue edited(const QJsonValue &json, QStringList path, const QJsonValue &value)
 {
-    return {{QString::fromLatin1(key), value}};
+    if (path.isEmpty()) {
+        return value;
+    }
+    const QString step = path.takeFirst();
+    if (json.isArray()) {
+        QJsonArray array = json.toArray();
+        const int i = step.toInt();
+        if (path.isEmpty() && value.isUndefined()) {
+            array.removeAt(i);
+        } else {
+            array.replace(i, edited(array.at(i), path, value));
+        }
+        return array;
+    }
+    QJsonObject object = json.toObject();
+    if (path.isEmpty() && value.isUndefined()) {
+        object.remove(step);
+    } else {
+        object.insert(step, edited(object.value(step), path, value));
+    }
+    return object;
+}
+
+QJsonValue text(const char *value)
+{
+    return QJsonValue(QLatin1String(value));
+}
+
+/// The value at @p path in the save.
+QJsonValue valueAt(QJsonValue json, const QString &path)
+{
+    const QStringList steps = path.split(QLatin1Char('/'));
+    for (const QString &step : steps) {
+        json = json.isArray() ? json.toArray().at(step.toInt()) : json.toObject().value(step);
+    }
+    return json;
 }
 }
 
@@ -63,6 +103,7 @@ private Q_SLOTS:
     }
     void emptyStoreHasNothing()
     {
+        QTest::failOnWarning(QRegularExpression(QStringLiteral(".")));
         SessionStore store(freshConfig());
         QVERIFY(!store.load().has_value());
     }
@@ -82,6 +123,56 @@ private Q_SLOTS:
         QVERIFY(loaded.has_value());
         QCOMPARE(*loaded, original);
     }
+    void theSaveIsReadableText()
+    {
+        auto config = freshConfig();
+        SessionStore(config).save(sampleState());
+        const QString game = config->group(QStringLiteral("Session")).readEntry("Game", QString());
+        QVERIFY2(game.contains(QLatin1String("\"difficulty\":\"hard\"")), qPrintable(game));
+        QVERIFY2(game.contains(QLatin1String("{\"given\":false,\"kind\":\"operator\",\"op\":\"mul\"}")), qPrintable(game));
+    }
+    // The names are the format of the save, so each is pinned where it is written.
+    void everyNameRoundTrips()
+    {
+        const auto writes = [](const SessionState &state, const QString &path, const QJsonValue &expected) {
+            auto config = freshConfig();
+            SessionStore store(config);
+            store.save(state);
+            const QString game = config->group(QStringLiteral("Session")).readEntry("Game", QString());
+            return valueAt(QJsonDocument::fromJson(game.toUtf8()).object(), path) == expected && store.load() == state;
+        };
+        const QString kind = QStringLiteral("kind");
+
+        const std::pair<Difficulty, const char *> levels[] = {{Difficulty::Easy, "easy"},
+                                                              {Difficulty::Medium, "medium"},
+                                                              {Difficulty::Hard, "hard"},
+                                                              {Difficulty::VeryHard, "veryHard"}};
+        for (const auto &[difficulty, name] : levels) {
+            const auto puzzle = generate(difficulty, 1);
+            QVERIFY(puzzle.has_value());
+            QVERIFY2(writes(saveOf(*puzzle), QStringLiteral("puzzle/difficulty"), text(name)), name);
+        }
+        const auto puzzle = generate(Difficulty::Easy, 1);
+        QVERIFY(puzzle.has_value());
+        const auto spacer = std::ranges::find(puzzle->grid, Cell(Spacer{})) - puzzle->grid.cbegin();
+        QVERIFY(spacer < puzzle->grid.size());
+        QVERIFY(writes(saveOf(*puzzle), QStringLiteral("puzzle/grid/%1").arg(spacer), QJsonObject({{kind, text("spacer")}})));
+
+        const std::pair<Op, const char *> ops[] = {{Op::Add, "add"}, {Op::Sub, "sub"}, {Op::Mul, "mul"}, {Op::Div, "div"}};
+        for (const auto &[op, name] : ops) {
+            SessionState state = sampleState();
+            state.puzzle.grid[5] = OperatorCell{.op = op, .given = true};
+            const QJsonObject cell = QJsonObject({{kind, text("operator")}, {QStringLiteral("op"), text(name)}, {QStringLiteral("given"), true}});
+            QVERIFY2(writes(state, QStringLiteral("puzzle/grid/5"), cell), name);
+        }
+        const SessionState state = sampleState();
+        QVERIFY(writes(state,
+                       QStringLiteral("puzzle/grid/4"),
+                       QJsonObject({{kind, text("number")}, {QStringLiteral("value"), 12}, {QStringLiteral("given"), true}})));
+        QVERIFY(writes(state, QStringLiteral("puzzle/grid/3"), QJsonObject({{kind, text("equals")}})));
+        QVERIFY(writes(state, QStringLiteral("puzzle/pool/0"), QJsonObject({{kind, text("operator")}, {QStringLiteral("op"), text("mul")}})));
+        QVERIFY(writes(state, QStringLiteral("puzzle/pool/1"), QJsonObject({{kind, text("number")}, {QStringLiteral("value"), 4}})));
+    }
     void clearRemovesTheSave()
     {
         SessionStore store(freshConfig());
@@ -97,77 +188,114 @@ private Q_SLOTS:
         store.save(state);
         QCOMPARE(store.load(), state);
     }
-    // Entries of a valid save changed, or removed when the value is null.
+    void anOldSaveIsRefusedAndCleared()
+    {
+        auto config = freshConfig();
+        config->group(QStringLiteral("Session")).writeEntry("Grid", QStringLiteral("1,3,1"));
+        SessionStore store(config);
+        QTest::ignoreMessage(QtWarningMsg, "Refusing a saved game: it cannot be read");
+        QVERIFY(!store.load().has_value());
+        QVERIFY(!config->group(QStringLiteral("Session")).exists());
+    }
+    void saveDropsOldEntries()
+    {
+        auto config = freshConfig();
+        config->group(QStringLiteral("Session")).writeEntry("Grid", QStringLiteral("1,3,1"));
+        SessionStore(config).save(sampleState());
+        QVERIFY(!config->group(QStringLiteral("Session")).hasKey("Grid"));
+    }
+    // Values of a valid save changed, or removed when undefined.
     void aBadEntryIsRefusedAndCleared_data()
     {
-        QTest::addColumn<QVariantMap>("entries");
+        QTest::addColumn<QVariantMap>("edits");
         QTest::addColumn<QByteArray>("message");
-        const QByteArray difficulty = "Refusing a saved game: the difficulty is not one this build knows";
-        const QByteArray field = "Refusing a saved game: a required field is missing, mistyped or negative";
+        const QByteArray unreadable = "Refusing a saved game: it cannot be read";
         const QByteArray overflow = "Refusing a saved game: its counters overflow the score";
         const QByteArray puzzle = "Refusing a saved game: its puzzle is not valid";
-        const auto grid = [](const char *cells) {
-            return entry("Grid", QLatin1String(cells));
+        const QJsonValue removed(QJsonValue::Undefined);
+        // The value at path set to value; an empty path stands for the raw text of the save.
+        const auto edit = [](const char *path, const QJsonValue &value) {
+            return QVariantMap{{QString::fromLatin1(path), QVariant::fromValue(value)}};
         };
 
-        QTest::newRow("unknown difficulty") << entry("Difficulty", QStringLiteral("17")) << difficulty;
-        QTest::newRow("fractional difficulty") << entry("Difficulty", QStringLiteral("2.5")) << difficulty;
-        QTest::newRow("no difficulty") << entry("Difficulty", QString()) << difficulty;
-        QTest::newRow("negative time") << entry("ElapsedSeconds", QStringLiteral("-1")) << field;
-        QTest::newRow("time too large") << entry("ElapsedSeconds", QStringLiteral("2147483648")) << field;
-        QTest::newRow("text hints") << entry("Hints", QStringLiteral("many")) << field;
-        QTest::newRow("no errors") << entry("Errors", QString()) << field;
-        QTest::newRow("a cell without a tile") << entry("Cells", QStringLiteral("2,7,9")) << field;
-        QTest::newRow("hints overflow the score") << entry("Hints", QStringLiteral("2147483647")) << overflow;
-        // Only the sum overflows.
-        QTest::newRow("time and penalty overflow") << entry("ElapsedSeconds", QStringLiteral("2147483640")) << overflow;
+        QTest::newRow("not JSON") << edit("", text("{")) << unreadable;
+        QTest::newRow("not an object") << edit("", text("[]")) << unreadable;
+        QTest::newRow("unknown difficulty") << edit("puzzle/difficulty", text("impossible")) << unreadable;
+        QTest::newRow("difficulty as a number") << edit("puzzle/difficulty", 3) << unreadable;
+        QTest::newRow("no difficulty") << edit("puzzle/difficulty", removed) << unreadable;
+        QTest::newRow("negative time") << edit("elapsedSeconds", -1) << unreadable;
+        QTest::newRow("time too large") << edit("elapsedSeconds", 2147483648.0) << unreadable;
+        // 2^32 + 91 would wrap to a valid 91.
+        QTest::newRow("time that wraps") << edit("elapsedSeconds", 4294967387.0) << unreadable;
+        QTest::newRow("fractional time") << edit("elapsedSeconds", 2.5) << unreadable;
+        QTest::newRow("text hints") << edit("hints", text("many")) << unreadable;
+        QTest::newRow("no errors") << edit("errors", removed) << unreadable;
+        QTest::newRow("no width") << edit("puzzle/width", removed) << unreadable;
+        QTest::newRow("no grid") << edit("puzzle/grid", removed) << unreadable;
+        QTest::newRow("no equations") << edit("puzzle/equations", removed) << unreadable;
+        QTest::newRow("no pool") << edit("puzzle/pool", removed) << unreadable;
+        QTest::newRow("grid not a list") << edit("puzzle/grid", QJsonObject()) << unreadable;
+        QTest::newRow("unknown cell kind") << edit("puzzle/grid/0/kind", text("wall")) << unreadable;
+        QTest::newRow("unknown operator") << edit("puzzle/grid/5/op", text("pow")) << unreadable;
+        QTest::newRow("operator as a number") << edit("puzzle/grid/1/op", 2) << unreadable;
+        QTest::newRow("given as text") << edit("puzzle/grid/0/given", text("yes")) << unreadable;
+        QTest::newRow("number as text") << edit("puzzle/grid/0/value", text("3")) << unreadable;
+        QTest::newRow("equation of four cells") << edit("puzzle/equations/0/4", removed) << unreadable;
+        QTest::newRow("equation index as text") << edit("puzzle/equations/0/0", text("0")) << unreadable;
+        QTest::newRow("unknown tile kind") << edit("puzzle/pool/0/kind", text("joker")) << unreadable;
+        QTest::newRow("unknown tile operator") << edit("puzzle/pool/0/op", text("pow")) << unreadable;
+        QTest::newRow("a placement without a tile") << edit("placements/0/tile", removed) << unreadable;
 
-        QTest::newRow("no width") << entry("Width", QString()) << puzzle;
-        QTest::newRow("no grid") << entry("Grid", QString()) << puzzle;
-        QTest::newRow("no equations") << entry("Equations", QString()) << puzzle;
-        QTest::newRow("no pool") << entry("Pool", QString()) << puzzle;
-        QTest::newRow("no blanks") << QVariantMap{{QStringLiteral("Grid"), QStringLiteral("1,3,1,2,2,1,1,4,1,3,0,0,1,12,1,2,1,1")},
-                                                  {QStringLiteral("Pool"), QLatin1String("")}}
-                                   << puzzle;
+        QTest::newRow("hints overflow the score") << edit("hints", 2147483647) << overflow;
+        // Only the sum overflows.
+        QTest::newRow("time and penalty overflow") << edit("elapsedSeconds", 2147483640) << overflow;
+
+        QVariantMap noBlanks = edit("puzzle/grid/1/given", true);
+        noBlanks.insert(edit("puzzle/grid/2/given", true));
+        noBlanks.insert(edit("puzzle/pool", QJsonArray()));
+        QTest::newRow("no blanks") << noBlanks << puzzle;
         // -6 × -1 is the six cells of the grid.
-        QTest::newRow("negative size") << QVariantMap{{QStringLiteral("Width"), QStringLiteral("-6")}, {QStringLiteral("Height"), QStringLiteral("-1")}}
-                                       << puzzle;
+        QVariantMap negativeSize = edit("puzzle/width", -6);
+        negativeSize.insert(edit("puzzle/height", -1));
+        QTest::newRow("negative size") << negativeSize << puzzle;
         // 3846 × 6700417 wraps to 6 in 32 bits.
-        QTest::newRow("size that wraps to the grid's")
-            << QVariantMap{{QStringLiteral("Width"), QStringLiteral("3846")}, {QStringLiteral("Height"), QStringLiteral("6700417")}} << puzzle;
-        QTest::newRow("grid not in threes") << grid("1,3,1,2,2,0,1,4,0,3,0,0,1,12,1,2,1") << puzzle;
-        QTest::newRow("unknown cell kind") << grid("4,3,1,2,2,0,1,4,0,3,0,0,1,12,1,2,1,1") << puzzle;
-        QTest::newRow("negative cell kind") << grid("-1,3,1,2,2,0,1,4,0,3,0,0,1,12,1,2,1,1") << puzzle;
-        QTest::newRow("unknown operator") << grid("1,3,1,2,2,0,1,4,0,3,0,0,1,12,1,2,4,1") << puzzle;
-        QTest::newRow("negative operator") << grid("1,3,1,2,2,0,1,4,0,3,0,0,1,12,1,2,-1,1") << puzzle;
-        QTest::newRow("number above the level") << grid("1,51,1,2,2,0,1,4,0,3,0,0,1,204,1,2,1,1") << puzzle;
+        QVariantMap wrappingSize = edit("puzzle/width", 3846);
+        wrappingSize.insert(edit("puzzle/height", 6700417));
+        QTest::newRow("size that wraps to the grid's") << wrappingSize << puzzle;
+        QVariantMap aboveLevel = edit("puzzle/grid/0/value", 51);
+        aboveLevel.insert(edit("puzzle/grid/4/value", 204));
+        QTest::newRow("number above the level") << aboveLevel << puzzle;
         // The product wraps to 1 in 32 bits.
-        QTest::newRow("huge numbers") << QVariantMap{{QStringLiteral("Grid"), QStringLiteral("1,2147483647,1,2,2,0,1,2147483647,0,3,0,0,1,1,1,2,1,1")},
-                                                     {QStringLiteral("Pool"), QStringLiteral("1,2,0,2147483647")}}
-                                      << puzzle;
-        QTest::newRow("wrong result") << grid("1,3,1,2,2,0,1,4,0,3,0,0,1,13,1,2,1,1") << puzzle;
-        QTest::newRow("equation off the grid") << entry("Equations", QStringLiteral("0,1,2,3,6")) << puzzle;
-        QTest::newRow("equation before the grid") << entry("Equations", QStringLiteral("-1,1,2,3,4")) << puzzle;
-        QTest::newRow("unknown tile kind") << entry("Pool", QStringLiteral("2,2,0,4")) << puzzle;
-        QTest::newRow("unknown tile operator") << entry("Pool", QStringLiteral("1,7,0,4")) << puzzle;
-        QTest::newRow("pool that does not fit the blanks") << entry("Pool", QStringLiteral("0,4,0,4")) << puzzle;
+        QVariantMap huge = edit("puzzle/grid/0/value", 2147483647);
+        huge.insert(edit("puzzle/grid/2/value", 2147483647));
+        huge.insert(edit("puzzle/grid/4/value", 1));
+        huge.insert(edit("puzzle/pool/1/value", 2147483647));
+        QTest::newRow("huge numbers") << huge << puzzle;
+        QTest::newRow("wrong result") << edit("puzzle/grid/4/value", 13) << puzzle;
+        QTest::newRow("equation off the grid") << edit("puzzle/equations/0/4", 6) << puzzle;
+        QTest::newRow("equation before the grid") << edit("puzzle/equations/0/0", -1) << puzzle;
+        QTest::newRow("pool that does not fit the blanks")
+            << edit("puzzle/pool/0", QJsonObject{{QStringLiteral("kind"), text("number")}, {QStringLiteral("value"), 4}}) << puzzle;
     }
     void aBadEntryIsRefusedAndCleared()
     {
-        QFETCH(QVariantMap, entries);
+        QFETCH(QVariantMap, edits);
         QFETCH(QByteArray, message);
         auto config = freshConfig();
         SessionStore store(config);
         store.save(sampleState());
         KConfigGroup group = config->group(QStringLiteral("Session"));
-        for (auto it = entries.cbegin(); it != entries.cend(); ++it) {
-            const QString value = it.value().toString();
-            if (value.isNull()) {
-                group.deleteEntry(it.key());
-            } else {
-                group.writeEntry(it.key(), value);
+        QString game;
+        if (edits.contains(QString())) {
+            game = edits.value(QString()).value<QJsonValue>().toString();
+        } else {
+            QJsonValue json = QJsonDocument::fromJson(group.readEntry("Game", QString()).toUtf8()).object();
+            for (auto it = edits.cbegin(); it != edits.cend(); ++it) {
+                json = edited(json, it.key().split(QLatin1Char('/')), it.value().value<QJsonValue>());
             }
+            game = QString::fromUtf8(QJsonDocument(json.toObject()).toJson(QJsonDocument::Compact));
         }
+        group.writeEntry("Game", game);
         QTest::ignoreMessage(QtWarningMsg, message.constData());
         QVERIFY(!store.load().has_value());
         // Erased, not just refused on each read.

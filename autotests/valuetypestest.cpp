@@ -76,9 +76,22 @@ private Q_SLOTS:
     }
     void poolSizeMismatchFails()
     {
-        auto p = row();
-        p.pool.clear();
-        QVERIFY(!p.isValid());
+        QVERIFY(!decoyRow().isValid());
+    }
+    void noBlanksFails()
+    {
+        QVERIFY(!givenRow(3, Op::Add, 4, 7).isValid());
+    }
+    void numberOutsideTheLevelFails()
+    {
+        auto high = row();
+        high.grid[0] = Cell(NumberCell{.value = 8, .given = true});
+        high.grid[4] = Cell(NumberCell{.value = 12, .given = true}); // above Easy's 10
+        QVERIFY(!high.isValid());
+        auto low = row();
+        low.grid[0] = Cell(NumberCell{.value = 0, .given = true});
+        low.grid[4] = Cell(NumberCell{.value = 4, .given = true}); // below Easy's 1
+        QVERIFY(!low.isValid());
     }
 };
 

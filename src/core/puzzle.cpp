@@ -20,6 +20,18 @@ bool Puzzle::isValid() const
     if (equations.isEmpty()) {
         return false;
     }
+    // A puzzle has at least one blank.
+    if (pool.isEmpty()) {
+        return false;
+    }
+    // Within the level, so checking the equations cannot overflow.
+    const DifficultyParams params = paramsFor(difficulty);
+    if (std::ranges::any_of(grid, [&params](const Cell &cell) {
+            const auto *n = std::get_if<NumberCell>(&cell);
+            return n && !Rules::inRange(n->value, params.minValue, params.maxValue);
+        })) {
+        return false;
+    }
     for (const Equation &eq : equations) {
         if (std::ranges::any_of(eq.cells, [this](int i) {
                 return i < 0 || i >= grid.size();
