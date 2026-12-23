@@ -70,14 +70,14 @@ Rectangle {
             playable: root.playable
             controller: root.controller
             theme: root.theme
-            dragOverlay: dragOverlay
+            dragOverlay: dragLayer
             visible: !root.paused
         }
     }
 
     // Drag proxies live here: above the board, below the cover.
     Item {
-        id: dragOverlay
+        id: dragLayer
 
         objectName: "dragOverlay"
         anchors.fill: parent
