@@ -1,15 +1,20 @@
 # SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-add_library(krossmathdesktop STATIC
+# Each list is a folder in IDEs.
+set(window_files
     mainwindow.h
     mainwindow.cpp
+)
+set(text_files
     difficultymapping.h
     difficultymapping.cpp
     gametext.h
     gametext.cpp
-    krossmath.qrc
 )
+add_library(krossmathdesktop STATIC ${window_files} ${text_files} krossmath.qrc)
+source_group("Main window" FILES ${window_files})
+source_group("Text and levels" FILES ${text_files})
 target_include_directories(krossmathdesktop PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(krossmathdesktop PRIVATE TRANSLATION_DOMAIN="krossmath")
 # The board is a static QML module, so its plugin must be linked too.

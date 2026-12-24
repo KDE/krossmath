@@ -1,6 +1,24 @@
 # SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
+# Each list is a folder in IDEs.
+set(model_files
+    coretypes.h
+    sessionmodel.h
+    sessionmodel.cpp
+    boardmodel.h
+    boardmodel.cpp
+    poolmodel.h
+    poolmodel.cpp
+    spokentext.h
+)
+set(controller_files
+    boardcontroller.h
+    boardcontroller.cpp
+)
+set(theme_files
+    boardtheme.h
+)
 qt_add_library(krossmathboard STATIC)
 
 qt_add_qml_module(krossmathboard
@@ -18,19 +36,12 @@ qt_add_qml_module(krossmathboard
         TilePool.qml
         TileDelegate.qml
         TileFace.qml
-    SOURCES
-        coretypes.h
-        sessionmodel.h
-        sessionmodel.cpp
-        boardmodel.h
-        boardmodel.cpp
-        poolmodel.h
-        poolmodel.cpp
-        spokentext.h
-        boardtheme.h
-        boardcontroller.h
-        boardcontroller.cpp
+    SOURCES ${model_files} ${controller_files} ${theme_files}
 )
+# Qt keeps the QML files in "Source Files" itself.
+source_group("Models" FILES ${model_files})
+source_group("Controller" FILES ${controller_files})
+source_group("Theme" FILES ${theme_files})
 
 # Qt gives its helper targets the AUTOMOC include paths of the module and the plugin,
 # but does not make them wait for AUTOMOC (-Wmissing-include-dirs).

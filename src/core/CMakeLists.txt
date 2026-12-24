@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-add_library(krossmathcore STATIC
+# Each list is a folder in IDEs, in the order the code reads best.
+set(model_files
     rules.h
     cell.h
     difficulty.h
@@ -10,23 +11,35 @@ add_library(krossmathcore STATIC
     layouts.cpp
     puzzle.h
     puzzle.cpp
+)
+set(generator_files
     solver.h
     solver.cpp
     generator.h
     generator.cpp
-    scoring.h
-    gameposition.h
-    gameposition.cpp
     puzzleprovider.h
     puzzleprovider.cpp
     generatorprovider.h
     generatorprovider.cpp
-    sessionstate.h
-    sessionstore.h
-    sessionstore.cpp
+)
+set(game_files
+    scoring.h
+    gameposition.h
+    gameposition.cpp
     gamesession.h
     gamesession.cpp
 )
+set(saved_game_files
+    sessionstate.h
+    sessionstore.h
+    sessionstore.cpp
+)
+add_library(krossmathcore STATIC ${model_files} ${generator_files} ${game_files} ${saved_game_files})
+source_group("Model" FILES ${model_files})
+source_group("Generator" FILES ${generator_files})
+source_group("Game" FILES ${game_files})
+source_group("Saved game" FILES ${saved_game_files})
+
 ecm_qt_declare_logging_category(krossmathcore
     HEADER krossmath_debug.h
     IDENTIFIER KROSSMATH_LOG
