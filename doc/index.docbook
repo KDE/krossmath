@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!--
     SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
-    SPDX-License-Identifier: GFDL-1.2-or-later
+    SPDX-License-Identifier: CC-BY-SA-4.0
 -->
 <!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
   <!ENTITY krossmath "<application>KrossMath</application>">
@@ -28,7 +28,7 @@
 <holder>Nemanja Hiršl</holder>
 </copyright>
 
-<legalnotice>&FDLNotice;</legalnotice>
+<legalnotice>&CCBYSA4Notice;</legalnotice>
 
 <date>2026-11-15</date>
 <releaseinfo>0.1.0</releaseinfo>
@@ -371,7 +371,7 @@ item. That item opens the settings dialog described in
 <!-- TRANS:CREDIT_FOR_TRANSLATORS -->
 
 &underGPL;
-&underFDL;
+&underCCBYSA4;
 
 </chapter>
 

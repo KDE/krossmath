@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: BSD-2-Clause
 
 cmake_minimum_required(VERSION 3.20)
 project(krossmath VERSION 0.1.0)

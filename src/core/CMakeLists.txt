@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Nemanja Hiršl <nemhirsl@gmail.com>
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: BSD-2-Clause
 
 # Each list is a folder in IDEs, in the order the code reads best.
 set(model_files
