@@ -26,10 +26,17 @@ ecm_add_tests(
     LINK_LIBRARIES krossmathboard Qt6::Test
 )
 
+set(qmlloadtest_env QT_QPA_PLATFORM=offscreen LANGUAGE=en_US)
+if(WIN32)
+    # Offscreen looks for fonts only next to Qt, and the test needs real ones.
+    file(TO_CMAKE_PATH "$ENV{WINDIR}/Fonts" windows_fonts)
+    list(APPEND qmlloadtest_env QT_QPA_FONTDIR=${windows_fonts})
+endif()
+
 # KF6::I18nQml gives the test's own engines the i18n context.
 ecm_add_test(qmlloadtest.cpp
     COMPILE_DEFINITIONS TRANSLATION_DOMAIN="krossmath"
-    ENVIRONMENT QT_QPA_PLATFORM=offscreen LANGUAGE=en_US
+    ENVIRONMENT ${qmlloadtest_env}
     LINK_LIBRARIES krossmathboard krossmathboardplugin Qt6::Test KF6::I18nQml
 )
 
