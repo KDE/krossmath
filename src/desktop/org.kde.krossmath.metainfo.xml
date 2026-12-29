@@ -9,16 +9,22 @@
   <project_license>GPL-2.0-or-later</project_license>
   <name>KrossMath</name>
   <name xml:lang="ca">KrossMath</name>
+  <name xml:lang="cs">KrossMath</name>
   <name xml:lang="es">KrossMath</name>
+  <name xml:lang="ka">KrossMath</name>
   <name xml:lang="lv">KrossMath</name>
   <name xml:lang="nl">KrossMath</name>
   <name xml:lang="pt-BR">KrossMath</name>
+  <name xml:lang="sl">KrossMath</name>
   <name xml:lang="uk">KrossMath</name>
   <summary>Fill a crossword of arithmetic equations</summary>
   <summary xml:lang="ca">Emplena mots encreuats d'equacions aritmètiques</summary>
+  <summary xml:lang="cs">Vyplňte křížovku s aritmetickými rovnicemi</summary>
+  <summary xml:lang="ka">შეავსეთ არითმეტიკული განტოლებების კროსვორდი</summary>
   <summary xml:lang="lv">Aizpildiet aritmētisku vienādojumu krustvārdu mīklu</summary>
   <summary xml:lang="nl">Vul een kruiswoordraadsel met rekenkundige vergelijkingen in</summary>
   <summary xml:lang="pt-BR">Preencha uma palavra-cruzada de equações aritméticas</summary>
+  <summary xml:lang="sl">Izpolni križanko z aritmetičnimi enačbami</summary>
   <summary xml:lang="uk">Заповніть кросворд арифметичними рівняннями</summary>
   <description>
     <p>
@@ -28,9 +34,12 @@
       difficulty levels.
     </p>
     <p xml:lang="ca">El KrossMath és un trencaclosques construït a partir d'equacions aritmètiques entrellaçades. Col·loca les fitxes del conjunt a les cel·les en blanc de manera que es mantingui tota equació al tauler. Cada trencaclosques té exactament una solució. Hi ha quatre nivells de dificultat.</p>
+    <p xml:lang="cs">KrossMath je logická hra založená na vzájemně propojených aritmetických rovnicích.Umístěte kameny z nabídky do prázdných políček tak, aby každá rovnice nahrací desce byla správná. Každá hádanka má přesně jedno řešení. K dispozici jsou čtyřiúrovně obtížnosti.</p>
+    <p xml:lang="ka">KrossMath თავსატეხია, რომელიც ურთიერთმკვეთი არითმეტიკული განტოლებებისგან შედგება. მოათავსეთ ფილები აუზიდან ცარიელ უჯრედებში ისე, რომ დაფაზე ყველა განტოლება იხსნებოდეს. თითოეულ თავსატეხს ზუსტად ერთი ამოხსნა აქვს. არსებობს სირთულის ოთხი დონე.</p>
     <p xml:lang="lv">„KrossMath“ ir prāta spēle, ko veido savstarpēji saistīti aritmētiski vienādojumi. Izvietojiet krājuma kauliņus tukšajās šūnās tā, lai visi laukuma vienādojumi būtu pareizi. Katrai mīklai ir tieši viens atrisinājums. Ir četri grūtības līmeņi.</p>
     <p xml:lang="nl">KrossMath is een puzzelspel dat is opgebouwd uit in elkaar grijpende rekenvergelijkingen. Plaats de tegels uit de voorraad in de lege vakjes, zodat elke vergelijking op het bord klopt. Elke puzzel heeft precies één oplossing. Er zijn vier moeilijkheidsgraden.</p>
     <p xml:lang="pt-BR">KrossMath é um jogo de quebra-cabeça composto por equações aritméticas interligadas. Coloque as peças disponíveis nos espaços em branco de modo que todas as equações no tabuleiro sejam válidas. Cada quebra-cabeça possui uma única solução. Há quatro níveis de dificuldade.</p>
+    <p xml:lang="sl">KrossMath je miselna igra, sestavljena iz med seboj povezanih računskih enačb. Ploščice iz nabora razporedite v prazna polja tako, da bodo vse enačbe na igralni plošči pravilne. Vsaka uganka ima natanko eno rešitev. Na voljo so štiri težavnostne stopnje.</p>
     <p xml:lang="uk">KrossMath — це гра-головоломка, що складається з взаємопов’язаних арифметичних рівнянь. Розміщуйте плитки з буфера у порожні клітинки так, щоб усі рівняння на полі були правильними. Кожна головоломка має точно один розв'язок. Передбачено чотири рівні складності.</p>
   </description>
   <launchable type="desktop-id">org.kde.krossmath.desktop</launchable>
@@ -39,9 +48,12 @@
       <image>https://cdn.kde.org/screenshots/krossmath/krossmath.png</image>
       <caption>A partially solved board with the tile pool below it</caption>
       <caption xml:lang="ca">Un tauler resolt parcialment amb el conjunt de fitxes a sota</caption>
+      <caption xml:lang="cs">Částečně vyřešená hrací deska se sadou kamenů pod ní</caption>
+      <caption xml:lang="ka">ნაწილობრივ ამოხსნილი დაფა, რომლის ფილებიც აუზიც მის ქვემოთაა</caption>
       <caption xml:lang="lv">Daļēji atrisināts laukums ar kauliņu krājumu zem tā</caption>
       <caption xml:lang="nl">Een gedeeltelijk opgelost bord met daaronder de voorraad tegels</caption>
       <caption xml:lang="pt-BR">Um tabuleiro parcialmente resolvido, com o conjunto de peças logo abaixo dele</caption>
+      <caption xml:lang="sl">Delno rešena igralna plošča z naborom ploščic pod njo</caption>
       <caption xml:lang="uk">Частково заповнений аркуш з буфером плиток під ним</caption>
     </screenshot>
   </screenshots>
@@ -64,9 +76,12 @@
       <description>
         <p>First development release.</p>
         <p xml:lang="ca">Primer llançament de desenvolupament.</p>
+        <p xml:lang="cs">První vývojová verze.</p>
+        <p xml:lang="ka">პირველი სატესტო გამოცემა.</p>
         <p xml:lang="lv">Pirmais izstrādes laidiens.</p>
         <p xml:lang="nl">Eerste ontwikkeluitgave.</p>
         <p xml:lang="pt-BR">Primeira versão de desenvolvimento.</p>
+        <p xml:lang="sl">Prva razvojna izdaja.</p>
         <p xml:lang="uk">Перший тестовий випуск.</p>
       </description>
     </release>
