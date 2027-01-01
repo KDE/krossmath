@@ -8,6 +8,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
   <name>KrossMath</name>
+  <name xml:lang="ar">كروس ماث</name>
   <name xml:lang="ca">KrossMath</name>
   <name xml:lang="cs">KrossMath</name>
   <name xml:lang="es">KrossMath</name>
@@ -19,6 +20,7 @@
   <name xml:lang="tr">KrossMath</name>
   <name xml:lang="uk">KrossMath</name>
   <summary>Fill a crossword of arithmetic equations</summary>
+  <summary xml:lang="ar">املأ كلمات متقاطعة من المعادلات الحسابية</summary>
   <summary xml:lang="ca">Emplena mots encreuats d'equacions aritmètiques</summary>
   <summary xml:lang="cs">Vyplňte křížovku s aritmetickými rovnicemi</summary>
   <summary xml:lang="ka">შეავსეთ არითმეტიკული განტოლებების კროსვორდი</summary>
@@ -35,6 +37,7 @@
       board holds. Each puzzle has exactly one solution. There are four
       difficulty levels.
     </p>
+    <p xml:lang="ar">كروس ماث هي لعبة ألغاز مبنية من معادلات حسابية متشابكة. ضع البلاطات من المجموعة في الخلايا الفارغة بحيث تصح كل معادلة على اللوحة. لكل لغز حل واحد فقط. هناك أربعة مستويات صعوبة.</p>
     <p xml:lang="ca">El KrossMath és un trencaclosques construït a partir d'equacions aritmètiques entrellaçades. Col·loca les fitxes del conjunt a les cel·les en blanc de manera que es mantingui tota equació al tauler. Cada trencaclosques té exactament una solució. Hi ha quatre nivells de dificultat.</p>
     <p xml:lang="cs">KrossMath je logická hra založená na vzájemně propojených aritmetických rovnicích.Umístěte kameny z nabídky do prázdných políček tak, aby každá rovnice nahrací desce byla správná. Každá hádanka má přesně jedno řešení. K dispozici jsou čtyřiúrovně obtížnosti.</p>
     <p xml:lang="ka">KrossMath თავსატეხია, რომელიც ურთიერთმკვეთი არითმეტიკული განტოლებებისგან შედგება. მოათავსეთ ფილები აუზიდან ცარიელ უჯრედებში ისე, რომ დაფაზე ყველა განტოლება იხსნებოდეს. თითოეულ თავსატეხს ზუსტად ერთი ამოხსნა აქვს. არსებობს სირთულის ოთხი დონე.</p>
@@ -50,6 +53,7 @@
     <screenshot type="default">
       <image>https://cdn.kde.org/screenshots/krossmath/krossmath.png</image>
       <caption>A partially solved board with the tile pool below it</caption>
+      <caption xml:lang="ar">لوحة محلولة جزئيًا مع مجموعة القطع الموجودة أسفلها</caption>
       <caption xml:lang="ca">Un tauler resolt parcialment amb el conjunt de fitxes a sota</caption>
       <caption xml:lang="cs">Částečně vyřešená hrací deska se sadou kamenů pod ní</caption>
       <caption xml:lang="ka">ნაწილობრივ ამოხსნილი დაფა, რომლის ფილებიც აუზიც მის ქვემოთაა</caption>
@@ -79,6 +83,7 @@
     <release version="0.1.0" type="development" date="2026-11-15">
       <description>
         <p>First development release.</p>
+        <p xml:lang="ar">أول إصدار تطويري.</p>
         <p xml:lang="ca">Primer llançament de desenvolupament.</p>
         <p xml:lang="cs">První vývojová verze.</p>
         <p xml:lang="ka">პირველი სატესტო გამოცემა.</p>
